@@ -1,597 +1,592 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Software Service Agreement – GMI Tech</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/4.1.7/signature_pad.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#f0f4f8;
-  --bg2:#e8edf3;
-  --glass:rgba(255,255,255,0.65);
-  --glass2:rgba(255,255,255,0.45);
-  --glass-border:rgba(255,255,255,0.8);
-  --glass-shadow:0 8px 32px rgba(31,38,135,0.1);
-  --white:#ffffff;
-  --text:#1a202c;
-  --text2:#4a5568;
-  --muted:#718096;
-  --accent:#2d6a4f;
-  --accent-soft:#40916c;
-  --accent-bg:rgba(45,106,79,0.08);
-  --accent-border:rgba(45,106,79,0.2);
-  --border:rgba(255,255,255,0.9);
-  --border2:rgba(0,0,0,0.07);
-  --radius:20px;
-  --radius-sm:12px;
-}
-html,body{min-height:100%;background:linear-gradient(145deg,#dce8f5 0%,#e8f0f8 30%,#f0e8f5 60%,#e8f5ee 100%);background-attachment:fixed;font-family:'Inter',sans-serif;color:var(--text);overflow-x:hidden}
-body{user-select:none}
-input,textarea{user-select:text!important}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>GMI Tech · Software Service Agreement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.umd.min.js">
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
+  </script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: #0b0f19;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      user-select: none;
+      min-height: 100vh;
+      padding: 20px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 48px;
+      box-shadow: 0 40px 80px -24px rgba(0,0,0,0.7);
+      padding: 24px 20px;
+      max-width: 1024px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .paper-doc {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 32px;
+      box-shadow: 0 20px 50px -12px rgba(0,0,0,0.5);
+      padding: 2.2rem 2rem;
+      width: 100%;
+      transition: all 0.2s ease;
+    }
+    @media (max-width: 640px) {
+      .paper-doc { padding: 1.6rem 1.2rem; border-radius: 24px; }
+      .glass-panel { padding: 12px 8px; border-radius: 32px; }
+      body { padding: 8px 6px; }
+    }
+    #signature-canvas {
+      border: 2px dashed #cbd5e1;
+      border-radius: 20px;
+      background: white;
+      width: 100%;
+      height: 200px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .modal-backdrop {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    
+    /* FIXED CHECKBOX STYLES - WORKS PERFECTLY */
+    .checkbox-wrapper {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      position: relative;
+    }
+    .checkbox-wrapper input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+    .custom-checkmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 8px;
+      border: 2px solid #94a3b8;
+      background: white;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      position: relative;
+      margin-top: 2px;
+    }
+    .checkbox-wrapper input[type="checkbox"]:checked + .custom-checkmark {
+      background: #10b981;
+      border-color: #10b981;
+    }
+    .checkbox-wrapper input[type="checkbox"]:checked + .custom-checkmark::after {
+      content: "✓";
+      display: block;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .checkbox-label-text {
+      font-size: 0.875rem;
+      line-height: 1.625;
+      color: #334155;
+      user-select: none;
+    }
+    /* END FIXED CHECKBOX STYLES */
 
-/* subtle mesh bg */
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(180,210,240,0.5) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(200,220,255,0.4) 0%,transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(220,230,250,0.3) 0%,transparent 70%);pointer-events:none;z-index:0}
-body>*{position:relative;z-index:1}
-
-/* ── HEADER ── */
-.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--glass-border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 0 rgba(255,255,255,0.8),0 4px 20px rgba(0,0,0,0.06)}
-.logo-mark{display:flex;align-items:center;gap:10px}
-.logo-icon{width:36px;height:36px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff}
-.logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;color:var(--text)}
-.logo-text span{color:var(--accent)}
-.badge-secure{display:flex;align-items:center;gap:6px;background:rgba(45,106,79,0.1);border:1px solid rgba(45,106,79,0.2);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--accent)}
-
-/* ── HERO ── */
-.hero{padding:52px 24px 32px;text-align:center;max-width:860px;margin:0 auto}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);border-radius:20px;padding:7px 16px;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(0,0,0,0.05)}
-.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(28px,5.5vw,52px);font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:14px;color:var(--text)}
-.hero h1 span{color:var(--accent)}
-.hero-sub{font-size:clamp(14px,2vw,16px);color:var(--text2);font-weight:400;line-height:1.7;max-width:520px;margin:0 auto}
-
-/* ── LAYOUT ── */
-.container{max-width:920px;margin:0 auto;padding:0 20px 80px}
-
-/* ── GLASS CARD ── */
-.glass-card{background:rgba(255,255,255,0.6);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,0.85);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;box-shadow:0 4px 24px rgba(31,38,135,0.08),inset 0 1px 0 rgba(255,255,255,0.9)}
-.glass-card-header{padding:18px 24px;border-bottom:1px solid rgba(0,0,0,0.05);display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.4)}
-.glass-card-header h2{font-size:14px;font-weight:700;color:var(--text);letter-spacing:0.2px}
-.card-icon{width:30px;height:30px;background:rgba(45,106,79,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
-
-/* ── META GRID ── */
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
-.meta-item{padding:18px 24px;border-bottom:1px solid rgba(0,0,0,0.04)}
-.meta-item:last-child{border-bottom:none}
-.meta-item:nth-child(odd){border-right:1px solid rgba(0,0,0,0.04)}
-@media(max-width:560px){.meta-item{border-right:none!important}}
-.meta-label{font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:5px}
-.meta-value{font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
-.meta-value.big{font-size:20px;font-weight:800;color:var(--accent)}
-.status-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.25);border-radius:12px;padding:4px 10px;font-size:12px;font-weight:600;color:#92400e}
-
-/* ── MODULE PILLS ── */
-.modules-list{display:flex;flex-wrap:wrap;gap:8px;padding:18px 24px}
-.module-pill{background:rgba(45,106,79,0.08);border:1px solid rgba(45,106,79,0.18);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:600;color:var(--accent)}
-
-/* ── DOCUMENT PAPER ── */
-.doc-paper{background:rgba(255,255,255,0.88);border-radius:var(--radius);padding:clamp(24px,5vw,52px) clamp(20px,5vw,48px);color:var(--text);box-shadow:0 2px 40px rgba(31,38,135,0.07),inset 0 1px 0 rgba(255,255,255,1)}
-.doc-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(16px,2.5vw,22px);font-weight:800;color:var(--text);text-align:center;margin-bottom:7px}
-.doc-intro{font-size:13.5px;color:var(--text2);text-align:center;margin-bottom:28px;line-height:1.7;max-width:620px;margin-left:auto;margin-right:auto}
-.doc-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,0,0,0.08),transparent);margin:24px 0}
-.clause{margin-bottom:22px}
-.clause-title{font-size:12px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.clause-num{background:var(--accent);color:#fff;border-radius:6px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
-.clause p{font-size:14px;color:#334155;line-height:1.8;margin-bottom:8px}
-.clause ul{margin:6px 0 0 6px;list-style:none}
-.clause ul li{font-size:13.5px;color:#334155;line-height:1.75;padding-left:16px;position:relative;margin-bottom:3px}
-.clause ul li::before{content:'•';color:var(--accent);position:absolute;left:0;font-weight:800}
-
-/* ── SIGNATURE SECTION ── */
-.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
-@media(max-width:640px){.sig-grid{grid-template-columns:1fr}}
-.sig-panel{background:rgba(248,252,248,0.7);border:1px solid rgba(0,0,0,0.06);border-radius:14px;padding:20px;backdrop-filter:blur(8px)}
-.sig-panel.locked{background:rgba(240,253,244,0.8);border-color:rgba(45,106,79,0.2)}
-.sig-panel-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:12px}
-.sig-panel.locked .sig-panel-label{color:var(--accent)}
-.signed-badge{display:inline-flex;align-items:center;gap:5px;background:#dcfce7;color:#166534;border-radius:20px;padding:4px 11px;font-size:11px;font-weight:700;margin-bottom:12px}
-.sig-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}
-.sig-date{font-size:12px;color:var(--muted)}
-.dev-sig-box{margin:10px 0}
-.dev-sig-text{font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:800;color:#1a3a5c;letter-spacing:-0.5px;font-style:italic}
-
-/* ── FORM FIELDS ── */
-.form-field{margin-bottom:14px}
-.form-label{font-size:11px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:6px;display:block}
-.form-input{width:100%;border:1px solid rgba(0,0,0,0.1);border-radius:10px;padding:11px 14px;font-size:14px;font-weight:500;color:var(--text);font-family:'Inter',sans-serif;transition:border-color .2s,box-shadow .2s;background:rgba(255,255,255,0.8);outline:none;-webkit-appearance:none}
-.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(45,106,79,0.12)}
-input[type="date"].form-input{cursor:pointer}
-
-.sign-btn{width:100%;border:1.5px dashed rgba(45,106,79,0.3);border-radius:10px;padding:18px;background:rgba(255,255,255,0.6);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;color:var(--text2);transition:all .2s;font-family:'Inter',sans-serif}
-.sign-btn:hover{border-color:var(--accent);background:rgba(45,106,79,0.05);color:var(--accent)}
-.sign-preview-wrap{border:1px solid rgba(45,106,79,0.2);border-radius:10px;padding:10px;background:rgba(240,253,244,0.7);position:relative}
-.sign-preview-wrap img{max-width:100%;height:72px;object-fit:contain;display:block;margin:0 auto}
-.sign-success-label{font-size:11px;font-weight:700;color:#166534;text-align:center;margin-top:5px}
-.resign-btn{position:absolute;top:7px;right:8px;background:none;border:none;font-size:11px;font-weight:600;color:var(--accent);cursor:pointer;font-family:'Inter',sans-serif}
-
-/* ── CHECKBOX ── */
-.check-wrap{display:flex;align-items:flex-start;gap:10px;padding:13px;background:rgba(255,255,255,0.6);border:1px solid rgba(0,0,0,0.07);border-radius:10px;cursor:pointer;transition:border-color .2s}
-.check-wrap:hover{border-color:rgba(45,106,79,0.3)}
-.check-wrap input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;margin-top:2px}
-.check-text{font-size:12.5px;color:var(--text2);line-height:1.6;font-weight:500}
-.check-text strong{color:var(--text)}
-
-/* ── AGREE BUTTON ── */
-.agree-btn-wrap{padding:20px 0 0}
-#btn-agree{width:100%;padding:15px;border-radius:12px;border:none;font-size:15px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:not-allowed;transition:all .3s;background:rgba(0,0,0,0.08);color:rgba(0,0,0,0.3)}
-#btn-agree.active{background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(45,106,79,0.3)}
-#btn-agree.active:hover{background:var(--accent-soft);transform:translateY(-1px);box-shadow:0 8px 28px rgba(45,106,79,0.35)}
-
-/* ── SIGNATURE MODAL ── */
-.overlay{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.35);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);display:none;align-items:center;justify-content:center;padding:20px}
-.overlay.show{display:flex}
-.modal{background:rgba(255,255,255,0.88);backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);border:1px solid rgba(255,255,255,0.95);border-radius:24px;padding:26px;width:100%;max-width:500px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.15),inset 0 1px 0 rgba(255,255,255,1)}
-.modal-title{font-size:17px;font-weight:800;color:var(--text);margin-bottom:18px;font-family:'Plus Jakarta Sans',sans-serif}
-.canvas-wrap{border:1px solid rgba(0,0,0,0.08);border-radius:14px;background:rgba(255,255,255,0.95);cursor:crosshair;overflow:hidden}
-#signature-canvas{width:100%;height:200px;display:block;touch-action:none}
-.modal-actions{display:flex;gap:8px;margin-top:14px}
-.modal-btn{flex:1;padding:11px;border-radius:10px;border:none;font-size:13px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
-.btn-clear{background:rgba(220,38,38,0.08);color:#b91c1c}
-.btn-save{background:var(--accent);color:#fff}
-.btn-cancel{background:rgba(0,0,0,0.06);color:var(--text2)}
-.modal-close{position:absolute;top:14px;right:14px;background:rgba(0,0,0,0.06);border:none;border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-
-/* ── SUCCESS SCREEN ── */
-.success-screen{position:fixed;inset:0;z-index:1000;background:linear-gradient(145deg,#dce8f5,#e8f0f8,#f0e8f5,#e8f5ee);background-size:400% 400%;display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center}
-.success-screen.show{display:flex}
-.success-screen::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 30% 30%,rgba(180,210,240,0.6) 0%,transparent 50%),radial-gradient(ellipse at 70% 70%,rgba(180,220,200,0.5) 0%,transparent 50%);pointer-events:none}
-.success-screen>*{position:relative;z-index:1}
-.checkmark-circle{width:90px;height:90px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;margin-bottom:24px;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275);box-shadow:0 8px 32px rgba(45,106,79,0.3)}
-@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
-.success-screen h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(22px,4.5vw,36px);font-weight:900;margin-bottom:7px;color:var(--text)}
-.success-screen p{font-size:15px;color:var(--text2);margin-bottom:10px}
-.agreement-id-badge{background:rgba(255,255,255,0.75);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.9);border-radius:12px;padding:10px 22px;font-size:14px;font-weight:700;color:var(--accent);font-family:monospace;margin-bottom:36px;letter-spacing:1px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
-.post-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;width:100%;max-width:580px}
-.post-btn{padding:14px 18px;border-radius:14px;border:none;font-size:14px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s;backdrop-filter:blur(10px)}
-.post-btn:hover{transform:translateY(-2px)}
-.btn-pdf{background:rgba(255,255,255,0.85);color:var(--text);border:1px solid rgba(0,0,0,0.08);box-shadow:0 4px 16px rgba(0,0,0,0.07)}
-.btn-view-sig{background:rgba(45,106,79,0.1);color:var(--accent);border:1px solid rgba(45,106,79,0.2)}
-.btn-wa{background:#25d366;color:#fff;box-shadow:0 4px 16px rgba(37,211,102,0.25)}
-
-/* ── SIG VIEW OVERLAY ── */
-.sig-view-overlay{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,0.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:24px}
-.sig-view-overlay.show{display:flex}
-.sig-view-card{background:rgba(255,255,255,0.9);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.95);border-radius:22px;padding:32px;max-width:420px;width:100%;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,0.12)}
-.sig-view-card h3{font-size:17px;font-weight:800;color:var(--text);margin-bottom:4px}
-.sig-view-card p{font-size:12.5px;color:var(--muted);margin-bottom:18px}
-.sig-view-img-wrap{border:1px solid rgba(0,0,0,0.07);border-radius:12px;padding:18px;background:rgba(248,252,248,0.8);margin-bottom:14px}
-.sig-view-img-wrap img{max-width:100%;height:90px;object-fit:contain}
-.sig-view-meta{font-size:12.5px;color:var(--text2);margin-bottom:18px;line-height:1.7}
-.sig-view-meta strong{color:var(--text)}
-.close-overlay-btn{background:rgba(0,0,0,0.06);border:none;border-radius:10px;padding:11px 24px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text)}
-
-/* ── CUSTOM DATE PICKER ── */
-.date-picker-wrap{position:relative}
-.date-picker-label{font-size:11px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:6px;display:block}
-.custom-date-picker{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px}
-.date-opt{border:1px solid rgba(0,0,0,0.1);border-radius:10px;padding:9px 6px;background:rgba(255,255,255,0.7);cursor:pointer;font-size:12px;font-weight:600;color:var(--text2);text-align:center;transition:all .2s;font-family:'Inter',sans-serif}
-.date-opt:hover{border-color:var(--accent);background:rgba(45,106,79,0.06);color:var(--accent)}
-.date-opt.selected{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 12px rgba(45,106,79,0.2)}
-.date-opt .date-day{font-size:18px;font-weight:800;display:block;margin-bottom:2px}
-.date-opt .date-label{font-size:10px;opacity:0.85;display:block}
-
-/* ── PDF HIDDEN ── */
-#pdf-content{display:none}
-
-/* ── LOCATION CARD BODY ── */
-.location-body{padding:18px 24px;font-size:14px;color:var(--text2);line-height:1.7}
-</style>
+    @keyframes popIn {
+      0% { transform: scale(0.4); opacity: 0; }
+      80% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.5s ease forwards; }
+    .hero-title { font-size: clamp(2.2rem, 10vw, 4.2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .section-head { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; }
+    .body-text { font-size: clamp(1rem, 2.2vw, 1.2rem); line-height: 1.75; }
+    .label-text { font-size: clamp(0.95rem, 1.8vw, 1.1rem); font-weight: 600; }
+    .clean-footer { font-size: 0.75rem; color: #94a3b8; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 1.2rem; margin-top: 1.5rem; }
+    ::-webkit-scrollbar { display: none; }
+    .page-container { scroll-behavior: smooth; max-height: 98vh; overflow-y: auto; }
+    .btn-primary { background: #10b981; color: white; font-weight: 600; padding: 12px 24px; border-radius: 9999px; transition: all 0.2s; }
+    .btn-primary:hover:not(:disabled) { background: #059669; transform: scale(1.02); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; background: #94a3b8; }
+    .sig-preview { border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px; background: #f8fafc; min-height: 52px; display: flex; align-items: center; justify-content: center; }
+    .sig-preview img { max-height: 44px; object-fit: contain; width: auto; }
+    .meta-card {
+      background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      padding: 0.5rem 0.75rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    .meta-item .label { font-weight: 600; color: #0f172a; letter-spacing: -0.01em; font-size: 0.9rem; text-transform: uppercase; }
+    .meta-item .value { font-weight: 500; color: #1e293b; font-size: 1.05rem; }
+    
+    /* PDF STYLES - FIXED HEADER/FOOTER */
+    .pdf-body {
+      padding: 40px 35px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      color: #0f172a;
+    }
+    .pdf-header {
+      text-align: center;
+      border-bottom: 3px solid #10b981;
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+    }
+    .pdf-header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+    .pdf-header .sub {
+      color: #475569;
+      font-size: 14px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .pdf-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      background: #f8fafc;
+      padding: 18px 22px;
+      border-radius: 14px;
+      margin: 20px 0 25px 0;
+      border: 1px solid #e2e8f0;
+    }
+    .pdf-meta-grid .item { font-size: 14px; }
+    .pdf-meta-grid .item strong { color: #0f172a; font-weight: 600; }
+    .pdf-clauses {
+      margin: 20px 0 30px 0;
+    }
+    .pdf-clause {
+      margin: 14px 0;
+      line-height: 1.7;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    .pdf-clause strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .pdf-signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      border-top: 2px solid #e2e8f0;
+      padding-top: 30px;
+      margin-top: 10px;
+    }
+    .pdf-signatures .sig-block h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+    .pdf-signatures .sig-block .sig-name {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .pdf-signatures .sig-block .sig-image {
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      display: inline-block;
+      margin: 6px 0;
+    }
+    .pdf-signatures .sig-block .sig-image img {
+      height: 44px;
+      object-fit: contain;
+    }
+    .pdf-signatures .sig-block .sig-date {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .pdf-footer {
+      text-align: center;
+      margin-top: 35px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #94a3b8;
+      letter-spacing: 0.3px;
+    }
+    @media (max-width: 600px) {
+      .pdf-meta-grid { grid-template-columns: 1fr; gap: 6px; }
+      .pdf-signatures { grid-template-columns: 1fr; gap: 25px; }
+      .pdf-body { padding: 25px 18px; }
+    }
+  </style>
 </head>
 <body>
+<div id="app" class="w-full page-container">
+  <div class="glass-panel">
+    <div id="mainDocument" class="paper-doc">
 
-<!-- HEADER -->
-<header class="site-header">
-  <div class="logo-mark">
-    <div class="logo-icon">G</div>
-    <div class="logo-text">GMI<span>Tech</span></div>
-  </div>
-  <div class="badge-secure">🔒 Secure Agreement</div>
-</header>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-eyebrow">📄 Digital Service Agreement</div>
-  <h1>Software Service Agreement</h1>
-  <p class="hero-sub">Review and digitally sign this Software Development Service Agreement. All fields must be completed before signing.</p>
-</div>
-
-<div class="container">
-
-  <!-- META CARD -->
-  <div class="glass-card">
-    <div class="glass-card-header">
-      <div class="card-icon">📋</div>
-      <h2>Agreement Overview</h2>
-    </div>
-    <div class="meta-grid">
-      <div class="meta-item">
-        <div class="meta-label">Prepared For</div>
-        <div class="meta-value">GS Ramaiah Health Plus</div>
+      <!-- HERO -->
+      <div class="text-center mb-6">
+        <h1 class="hero-title text-[#0f172a] mt-2">SOFTWARE SERVICE AGREEMENT</h1>
+        <div class="w-20 h-1 bg-emerald-500 rounded-full mx-auto my-4"></div>
+        <p class="text-sm text-slate-500 tracking-widest font-medium">GMI TECH · CONFIDENTIAL</p>
       </div>
-      <div class="meta-item">
-        <div class="meta-label">Contact</div>
-        <div class="meta-value">9900603313</div>
+
+      <!-- METADATA BLOCK -->
+      <div class="meta-card mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="meta-item"><span class="label">Prepared For</span><span class="value">GS Ramaiah Health Plus</span></div>
+          <div class="meta-item"><span class="label">Contact</span><span class="value">9900603313</span></div>
+          <div class="meta-item md:col-span-2"><span class="label">Client Location</span><span class="value">Ward #1, Krushika Samaja Building, Beside SBI Bank, Royal Circle, Railway Station Road, Bellary - 583101, Karnataka</span></div>
+          <div class="meta-item"><span class="label">Scope</span><span class="value text-sm">Attendance · Leave · Payroll · Recruitment · Examination</span></div>
+          <div class="meta-item"><span class="label">Financial Scope</span><span class="value">₹45,000 INR</span></div>
+          <div class="meta-item"><span class="label">Execution Timeline</span><span class="value">51 Working Days</span></div>
+          <div class="meta-item"><span class="label">Agreement Effective Date</span><span class="value">26 June 2026</span></div>
+        </div>
       </div>
-      <div class="meta-item">
-        <div class="meta-label">Project Cost</div>
-        <div class="meta-value big">₹45,000</div>
+
+      <!-- LEGAL COMPACT -->
+      <div class="body-text space-y-4 mt-4">
+        <h2 class="section-head border-b border-slate-200 pb-1">Software Development Service Agreement</h2>
+        <p><strong>1. Project Scope</strong><br />GMI Tech shall develop the software according to the mutually approved project requirements and feature list. Any major feature, workflow, module, automation, or functionality requested after approval of the project scope shall be treated as an additional requirement and will be charged separately.</p>
+        <p><strong>2. Project Cost</strong><br />The total development cost of the project is Rs. 45,000 (Rupees Forty-Five Thousand Only). The quotation includes: One Year Domain Registration, One Year Hosting, SSL Certificate, required API integrations included in the approved project scope, deployment and configuration, initial project setup, and all security measures. Any additional third-party services requested in the future that are outside the approved scope shall be chargeable separately.</p>
+        <p><strong>3. Payment Terms</strong><br />The payment schedule shall be as follows: 50% advance before project commencement, 30% after the first functional demo, and 20% after successful project deployment. The complete source code, administrative credentials, and ownership shall be transferred only after receiving full payment.</p>
+        <p><strong>4. Project Timeline</strong><br />The estimated development period is 51 working days from the date of approval of this Service Agreement and receipt of the initial advance payment. Any delay caused due to pending approvals, requirement changes, delayed content submission, or incomplete information from the Client shall automatically extend the delivery timeline.</p>
+        <p><strong>5. Requirement Freeze</strong><br />The project requirements are finalized and approved by the Client and shall be treated as the final scope of work. Any new feature, redesign, additional automation, workflow modification, report, integration, or functionality requested after approval shall be considered additional work and quoted separately.</p>
+        <p><strong>6. Client Responsibilities</strong><br />The Client agrees to provide all required information, company details, employee information, branding materials, logos, documents, policies, and any other necessary project data within the agreed timeline. Delays in providing required information may result in project delivery delays.</p>
+        <p><strong>7. Testing and Acceptance</strong><br />Before final deployment, GMI Tech shall provide the completed software for testing. The Client shall verify all modules and report any issues during the testing period. Once approved, the project shall be considered successfully delivered.</p>
+        <p><strong>8. Training</strong><br />One complete administrator training session shall be provided after successful deployment, covering system usage, employee management, attendance, leave management, payroll operations, recruitment management, examination module, reports, and daily administrative operations. Any additional training sessions requested after completion shall be chargeable.</p>
+        <p><strong>9. Support and Maintenance</strong><br />After successful delivery, the Client shall be responsible for day-to-day operation and maintenance of the software. Any future major enhancements, additional features, workflow changes, module upgrades, redesigns, integrations, or custom development requested by the Client shall be charged separately based on the scope of work.</p>
+        <p><strong>10. Backup Responsibility</strong><br />GMI Tech shall configure and provide backup functionality during deployment. After deployment, scheduled backups shall be maintained and monitored by GMI Tech as per the agreed hosting environment.</p>
+        <p><strong>11. Software Security</strong><br />GMI Tech shall implement industry-standard security practices including secure authentication, password encryption, role-based access control, SQL injection prevention, input validation, secure session management, and secure coding standards. While every reasonable effort shall be made to secure the software, GMI Tech shall not be held responsible for security breaches resulting from unauthorized third-party attacks, malware, compromised hosting servers, weak passwords, credential sharing, misuse of administrator privileges, or actions performed by the Client's employees or any unauthorized person.</p>
+        <p><strong>12. Intellectual Property</strong><br />Ownership of the software, source code, and project deliverables shall be transferred to the Client only after the complete payment has been received. Until then, all project assets remain the intellectual property of GMI Tech.</p>
+        <p><strong>13. Confidentiality</strong><br />Both GMI Tech and the Client agree to maintain complete confidentiality regarding business information, employee data, passwords, project documentation, databases, source code, and all confidential information exchanged during the project. Neither party shall disclose such information without prior written consent.</p>
+        <p><strong>14. Cancellation Policy</strong><br />If the Client decides to discontinue the project after development has commenced, all payments already made shall be considered non-refundable. Any completed work shall remain the property of GMI Tech until full payment has been received.</p>
+        <p><strong>15. Warranty</strong><br />GMI Tech warrants that the delivered software will function according to the mutually approved project requirements at the time of delivery. This warranty does not cover issues arising from third-party modifications, unauthorized code changes, hosting-related failures, operating system changes, server misconfigurations, or misuse of the software.</p>
+        <p><strong>16. Communication</strong><br />All approvals, requirement confirmations, change requests, and project-related decisions shall preferably be communicated through written communication such as Email or WhatsApp to maintain proper documentation.</p>
       </div>
-      <div class="meta-item">
-        <div class="meta-label">Duration</div>
-        <div class="meta-value">51 Working Days</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Agreement Date</div>
-        <div class="meta-value">26 June 2026</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Status</div>
-        <div class="status-pill">⏳ Awaiting Signature</div>
-      </div>
-    </div>
-    <div style="padding:4px 24px 18px">
-      <div class="meta-label" style="margin-bottom:8px">Scope of Deliverables</div>
-      <div class="modules-list" style="padding:0">
-        <span class="module-pill">Attendance Management</span>
-        <span class="module-pill">Leave Management</span>
-        <span class="module-pill">Payroll Management</span>
-        <span class="module-pill">Recruitment Management</span>
-        <span class="module-pill">Online Examination System</span>
-      </div>
-    </div>
-  </div>
 
-  <!-- LOCATION -->
-  <div class="glass-card">
-    <div class="glass-card-header">
-      <div class="card-icon">📍</div>
-      <h2>Client Address</h2>
-    </div>
-    <div class="location-body">
-      Ward #1, Krushika Samaja Building, Beside SBI Bank, Royal Circle,<br/>
-      Railway Station Road, Bellary Road, Bellary – 583101, Karnataka
-    </div>
-  </div>
-
-  <!-- LEGAL DOCUMENT -->
-  <div class="glass-card">
-    <div class="glass-card-header">
-      <div class="card-icon">📜</div>
-      <h2>Legal Agreement</h2>
-    </div>
-    <div style="padding:20px">
-      <div class="doc-paper" id="doc-body">
-        <h2 class="doc-title">SOFTWARE DEVELOPMENT SERVICE AGREEMENT</h2>
-        <p class="doc-intro">This Agreement is entered into between <strong>GMI Tech</strong> ("Developer") and <strong>GS Ramaiah Health Plus</strong> ("Client") for the design, development, testing, and deployment of the customized software modules listed herein.</p>
-        <div class="doc-divider"></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">1</span>Project Scope</div><p>GMI Tech shall develop the software according to the mutually approved project requirements and feature list. Any major feature, workflow, module, automation, or functionality requested after approval of the project scope shall be treated as an additional requirement and will be charged separately.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">2</span>Project Cost</div><p>The total development cost of the project is <strong>₹45,000 (Rupees Forty-Five Thousand Only)</strong>. The quotation includes:</p><ul><li>One Year Domain Registration</li><li>One Year Hosting &amp; SSL Certificate</li><li>Required API Integrations (within approved scope)</li><li>Deployment, Configuration &amp; Initial Project Setup</li><li>All Security Measures</li></ul><p>Any additional third-party services outside the approved scope shall be chargeable separately.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">3</span>Payment Terms</div><ul><li>50% Advance before project commencement</li><li>30% After the First Functional Demo</li><li>20% After Successful Project Deployment</li></ul><p>Complete source code, administrative credentials, and ownership shall transfer only after full payment is received.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">4</span>Project Timeline</div><p>The estimated development period is <strong>51 Working Days</strong> from the date of approval of this Agreement and receipt of the initial advance payment. Any delay caused due to pending approvals, requirement changes, delayed content submission, or incomplete information from the Client shall automatically extend the delivery timeline.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">5</span>Requirement Freeze</div><p>The project requirements are finalized and approved by the Client and shall be treated as the final scope of work. Any new feature, redesign, workflow modification, or integration requested after approval shall be considered additional work and quoted separately.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">6</span>Client Responsibilities</div><p>The Client agrees to provide all required information, company details, employee information, branding materials, logos, documents, policies, and any other necessary project data within the agreed timeline. Delays in providing required information may result in project delivery delays.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">7</span>Testing and Acceptance</div><p>Before final deployment, GMI Tech shall provide the completed software for testing. The Client shall verify all modules and report any issues during the testing period. Once approved, the project shall be considered successfully delivered.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">8</span>Training</div><p>One complete administrator training session shall be provided after successful deployment covering system usage, employee management, attendance, leave management, payroll operations, recruitment management, examination module, reports, and daily administrative operations. Additional training sessions shall be chargeable.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">9</span>Support and Maintenance</div><p>After successful delivery, the Client shall be responsible for day-to-day operation and maintenance. Any future major enhancements, additional features, workflow changes, module upgrades, redesigns, integrations, or custom development shall be charged separately based on scope.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">10</span>Backup Responsibility</div><p>GMI Tech shall configure and provide backup functionality during deployment. After deployment, scheduled backups shall be maintained and monitored by GMI Tech as per the agreed hosting environment.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">11</span>Software Security</div><p>GMI Tech shall implement industry-standard security practices including secure authentication, password encryption, role-based access control, SQL injection prevention, input validation, secure session management, and secure coding standards. GMI Tech shall not be held responsible for security breaches resulting from unauthorized third-party attacks, malware, compromised servers, weak passwords, or misuse of administrator privileges.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">12</span>Intellectual Property</div><p>Ownership of the software, source code, and project deliverables shall be transferred to the Client only after complete payment has been received. Until then, all project assets remain the intellectual property of GMI Tech.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">13</span>Confidentiality</div><p>Both GMI Tech and the Client agree to maintain complete confidentiality regarding business information, employee data, passwords, project documentation, databases, source code, and all confidential information exchanged during the project. Neither party shall disclose such information without prior written consent.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">14</span>Cancellation Policy</div><p>If the Client decides to discontinue the project after development has commenced, all payments already made shall be considered non-refundable. Any completed work shall remain the property of GMI Tech until full payment has been received.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">15</span>Warranty</div><p>GMI Tech warrants that the delivered software will function according to the mutually approved project requirements at the time of delivery. This warranty does not cover issues arising from third-party modifications, unauthorized code changes, hosting-related failures, operating system changes, server misconfigurations, or misuse of the software.</p></div>
-
-        <div class="clause"><div class="clause-title"><span class="clause-num">16</span>Communication</div><p>All approvals, requirement confirmations, change requests, and project-related decisions shall preferably be communicated through written channels such as Email or WhatsApp to maintain proper documentation.</p></div>
-
-        <div class="doc-divider"></div>
-        <h2 class="doc-title" style="font-size:18px;margin-bottom:20px">Agreement Acceptance &amp; Signatures</h2>
-
-       
-
-          <!-- CLIENT PANEL -->
-          <div class="sig-panel">
-            <div class="sig-panel-label">For Client</div>
-            <div class="form-field">
-              <label class="form-label">Full Name</label>
-              <input type="text" class="form-input" id="client-fullname-input" placeholder="Enter your full name" autocomplete="off"/>
+      <!-- SIGNATURE DESK -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h2 class="section-head text-center mb-4">Agreement Acceptance</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- developer signature (static) -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center gap-3"><span class="text-xl">🏢</span><span class="font-bold text-lg">GMI Tech</span></div>
+            <p class="text-sm text-slate-600">Authorized Signatory: S MOHAMMED RUHAN</p>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-center">
+              <img src="https://kommodo.ai/i/VbiRx1jdZowRRKrDWS3N" alt="dev signature" class="h-12 object-contain" />
             </div>
-            <div class="form-field">
-              <label class="form-label">Signature</label>
-              <div id="sign-btn-area">
-                <button class="sign-btn" id="open-sig-modal">✍️ &nbsp;Sign Here</button>
+            <p class="text-xs text-slate-400">Date: 26/06/2026</p>
+          </div>
+          <!-- Client interactive -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
+            <div>
+              <label class="block label-text text-slate-700">Full Name</label>
+              <input id="client-fullname-input" type="text" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-base focus:ring-2 focus:ring-emerald-400 outline-none" placeholder="Your full name" />
+            </div>
+            <div>
+              <label class="block label-text text-slate-700">Signature</label>
+              <button id="openSignatureModal" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-5 rounded-xl transition flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                Sign Here
+              </button>
+              <div id="signaturePreviewContainer" class="mt-2 hidden sig-preview">
+                <img id="signaturePreviewImg" src="" alt="signature preview" />
+                <span class="text-xs text-emerald-600 font-medium ml-2">✓ Signed</span>
               </div>
             </div>
-            <div class="form-field">
-              <span class="date-picker-label">Select Date</span>
-              <div class="custom-date-picker" id="date-picker-ui"></div>
-              <input type="hidden" id="agreement-date-picker"/>
+            <div>
+              <label class="block label-text text-slate-700">Date (26–28 June 2026)</label>
+              <input id="agreement-date-picker" type="date" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-base focus:ring-2 focus:ring-emerald-400 outline-none" min="2026-06-26" max="2026-06-28" value="2026-06-26" />
             </div>
-            <div class="form-field">
-              <label class="check-wrap">
-                <input type="checkbox" id="declaration-checkbox"/>
-                <span class="check-text">I have carefully read and understood all the Terms and Conditions and I hereby agree to the <strong>Software Service Agreement with GMI Tech.</strong></span>
-              </label>
-            </div>
-            <div class="agree-btn-wrap">
-              <button id="btn-agree">Agree &amp; Sign Agreement →</button>
-            </div>
+            <!-- FIXED CHECKBOX - WORKS PERFECTLY NOW -->
+            <label class="checkbox-wrapper">
+              <input type="checkbox" id="declaration-checkbox" />
+              <span class="custom-checkmark"></span>
+              <span class="checkbox-label-text">I have carefully read and understood all the Terms and Conditions mentioned in this Agreement and I hereby agree to the Software Service Agreement with GMI Tech.</span>
+            </label>
           </div>
         </div>
-
+        <div class="flex justify-center mt-6">
+          <button id="btn-agree-service" disabled class="btn-primary text-lg px-10 py-4 w-full md:w-auto">Agree Service Agreement</button>
+        </div>
       </div>
+      <div class="clean-footer mt-6">Confidential · Generated by GMI Tech</div>
     </div>
   </div>
-
-</div><!-- /container -->
+</div>
 
 <!-- SIGNATURE MODAL -->
-<div class="overlay" id="sig-overlay">
-  <div class="modal">
-    <button class="modal-close" id="close-sig-modal">✕</button>
-    <div class="modal-title">Draw Your Signature</div>
-    <div class="canvas-wrap">
-      <canvas id="signature-canvas"></canvas>
-    </div>
-    <div class="modal-actions">
-      <button class="modal-btn btn-cancel" id="cancel-sig">Cancel</button>
-      <button class="modal-btn btn-clear" id="clear-sig">Clear</button>
-      <button class="modal-btn btn-save" id="save-sig">Save</button>
+<div id="signatureModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl p-6 max-w-xl w-full shadow-2xl">
+    <div class="flex justify-between items-center mb-3"><h3 class="text-2xl font-bold">✍️ Sign Here</h3><button id="sigCancel" class="text-slate-400 hover:text-slate-600 text-2xl">&times;</button></div>
+    <canvas id="signature-canvas" class="w-full border-2 border-slate-300 rounded-2xl bg-white" style="height:220px; touch-action:none;"></canvas>
+    <div class="flex flex-wrap gap-3 justify-center mt-4">
+      <button id="sigClear" class="bg-slate-200 hover:bg-slate-300 px-5 py-2 rounded-full font-medium">Clear</button>
+      <button id="sigSave" class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2 rounded-full font-medium">Save Signature</button>
     </div>
   </div>
 </div>
 
-<!-- SUCCESS SCREEN -->
-<div class="success-screen" id="success-screen">
-  <div class="checkmark-circle">✓</div>
-  <h2>Agreement Successfully Signed</h2>
-  <p>Thank you for signing with GMI Tech.</p>
-  <div class="agreement-id-badge" id="success-agreement-id">GMI-XXXXXXXX</div>
-  <div class="post-actions">
-    <button class="post-btn btn-pdf" id="btn-download-pdf">📄 Download PDF</button>
-    <button class="post-btn btn-view-sig" id="btn-view-sig">🖊 View Signature</button>
-    <button class="post-btn btn-wa" id="btn-send-wa">💬 Send on WhatsApp</button>
+<!-- SUCCESS OVERLAY -->
+<div id="successOverlay" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl p-10 max-w-2xl w-full text-center shadow-2xl pop-in">
+    <div class="text-8xl text-emerald-500 mb-4">✓</div>
+    <h2 class="text-4xl font-bold text-[#0f172a]">Agreement Successfully Signed</h2>
+    <p class="text-xl text-slate-600 mt-2">Thank you for your trust in GMI Tech.</p>
+    <div class="flex flex-wrap gap-4 justify-center mt-8">
+      <button id="downloadPdfBtn" class="bg-[#0f172a] hover:bg-[#1e293b] text-white px-6 py-3 rounded-full font-medium transition">📄 Download Agreement PDF</button>
+      <button id="viewSignatureBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-full font-medium transition">🖼 View Signature</button>
+      <button id="sendWhatsAppBtn" class="bg-[#25D366] hover:bg-[#128C7E] text-white px-6 py-3 rounded-full font-medium transition">💬 Send Agreement</button>
+    </div>
   </div>
 </div>
 
-<!-- SIG VIEW OVERLAY -->
-<div class="sig-view-overlay" id="sig-view-overlay">
-  <div class="sig-view-card">
-    <h3>Your Signature</h3>
-    <p>Verified for this agreement</p>
-    <div class="sig-view-img-wrap">
-      <img id="sig-view-img" src="" alt="Client Signature"/>
-    </div>
-    <div class="sig-view-meta">
-      Agreement ID: <strong id="sig-view-id"></strong><br/>
-      Date Signed: <strong id="sig-view-date"></strong>
-    </div>
-    <button class="close-overlay-btn" id="close-sig-view">Close</button>
-  </div>
-</div>
-
-<!-- HIDDEN PDF -->
-<div id="pdf-content">
-  <div style="font-family:Arial,sans-serif;padding:40px;max-width:800px;margin:0 auto">
-    <div style="text-align:center;margin-bottom:28px;border-bottom:2px solid #2d6a4f;padding-bottom:18px">
-      <div style="font-size:26px;font-weight:900;color:#1a202c">GMI<span style="color:#2d6a4f">Tech</span></div>
-      <div style="font-size:19px;font-weight:800;color:#1a202c;margin-top:7px">SOFTWARE SERVICE AGREEMENT</div>
-      <div style="font-size:12px;color:#718096;margin-top:4px">Agreement ID: <span id="pdf-agreement-id"></span></div>
-    </div>
-    <table style="width:100%;border-collapse:collapse;margin-bottom:26px;font-size:13px">
-      <tr><td style="padding:8px 12px;background:#f0fdf4;border:1px solid #d1fae5;font-weight:700;color:#2d6a4f;width:34%">Client</td><td style="padding:8px 12px;border:1px solid #e2e8f0;color:#1a202c">GS Ramaiah Health Plus</td></tr>
-      <tr><td style="padding:8px 12px;background:#f0fdf4;border:1px solid #d1fae5;font-weight:700;color:#2d6a4f">Address</td><td style="padding:8px 12px;border:1px solid #e2e8f0;color:#1a202c">Ward #1, Krushika Samaja Building, Beside SBI Bank, Royal Circle, Railway Station Road, Bellary – 583101, Karnataka</td></tr>
-      <tr><td style="padding:8px 12px;background:#f0fdf4;border:1px solid #d1fae5;font-weight:700;color:#2d6a4f">Contact</td><td style="padding:8px 12px;border:1px solid #e2e8f0;color:#1a202c">9900603313</td></tr>
-      <tr><td style="padding:8px 12px;background:#f0fdf4;border:1px solid #d1fae5;font-weight:700;color:#2d6a4f">Project Cost</td><td style="padding:8px 12px;border:1px solid #e2e8f0;color:#1a202c">Rs. 45,000 (Rupees Forty-Five Thousand Only)</td></tr>
-      <tr><td style="padding:8px 12px;background:#f0fdf4;border:1px solid #d1fae5;font-weight:700;color:#2d6a4f">Duration</td><td style="padding:8px 12px;border:1px solid #e2e8f0;color:#1a202c">51 Working Days</td></tr>
-      <tr><td style="padding:8px 12px;background:#f0fdf4;border:1px solid #d1fae5;font-weight:700;color:#2d6a4f">Agreement Date</td><td style="padding:8px 12px;border:1px solid #e2e8f0;color:#1a202c">26 June 2026</td></tr>
-      <tr><td style="padding:8px 12px;background:#f0fdf4;border:1px solid #d1fae5;font-weight:700;color:#2d6a4f">Deliverables</td><td style="padding:8px 12px;border:1px solid #e2e8f0;color:#1a202c">Attendance Management • Leave Management • Payroll Management • Recruitment Management • Online Examination System</td></tr>
-    </table>
-    <div style="font-size:16px;font-weight:800;color:#1a202c;border-bottom:1px solid #e2e8f0;padding-bottom:7px;margin-bottom:18px">Agreement Terms &amp; Conditions</div>
-    <div id="pdf-clauses"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px;border-top:2px solid #e2e8f0;padding-top:22px">
-      <div>
-        <div style="font-size:10px;font-weight:800;color:#2d6a4f;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">For GMI Tech</div>
-        <div style="font-size:14px;font-weight:700;color:#1a202c">S Mohammed Ruhan</div>
-        <div style="font-size:11px;color:#718096;margin-bottom:7px">Authorized Signatory</div>
-        <div style="font-size:22px;font-style:italic;font-weight:800;color:#1a3a5c;margin:6px 0">S.M.Ruhan</div>
-        <div style="background:#dcfce7;color:#166534;display:inline-block;padding:3px 9px;border-radius:10px;font-size:10px;font-weight:700;margin-bottom:6px">✓ Signed</div>
-        <div style="font-size:11px;color:#718096">Date: 26/06/2026</div>
-      </div>
-      <div>
-        <div style="font-size:10px;font-weight:800;color:#2d6a4f;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">For Client</div>
-        <div style="font-size:14px;font-weight:700;color:#1a202c" id="pdf-client-name"></div>
-        <div style="font-size:11px;color:#718096;margin-bottom:7px">GS Ramaiah Health Plus</div>
-        <img id="pdf-sig-img" src="" style="max-width:180px;height:60px;object-fit:contain;border:1px solid #e2e8f0;border-radius:6px;padding:4px;background:#f8fafc;margin:6px 0;display:block"/>
-        <div style="font-size:11px;color:#718096" id="pdf-date"></div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:28px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:10px;color:#94a3b8">Generated by GMI Tech &nbsp;|&nbsp; Confidential Document &nbsp;|&nbsp; <span id="pdf-ts"></span></div>
+<!-- VIEW SIGNATURE POPUP -->
+<div id="viewSigPopup" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl text-center">
+    <h3 class="text-2xl font-bold mb-2">Client Signature</h3>
+    <div class="border rounded-2xl p-4 bg-slate-50"><img id="viewSigImg" src="" class="h-20 object-contain w-full" alt="signature" /></div>
+    <p class="text-sm text-slate-500 mt-2"><span class="font-semibold">Agreement ID:</span> <span id="viewSigAgreementId">GMI-XXXX</span></p>
+    <button id="closeViewSig" class="mt-4 bg-slate-200 hover:bg-slate-300 px-6 py-2 rounded-full font-medium">Close</button>
   </div>
 </div>
 
 <script>
-window.addEventListener('contextmenu',e=>e.preventDefault());
-window.addEventListener('beforeprint',e=>{if(!agreementSigned){e.preventDefault();alert('Please sign the agreement first.')}});
+  (function() {
+    const nameInput = document.getElementById('client-fullname-input');
+    const datePicker = document.getElementById('agreement-date-picker');
+    const declCheck = document.getElementById('declaration-checkbox');
+    const agreeBtn = document.getElementById('btn-agree-service');
+    const openSigModal = document.getElementById('openSignatureModal');
+    const sigModal = document.getElementById('signatureModal');
+    const canvas = document.getElementById('signature-canvas');
+    const sigClear = document.getElementById('sigClear');
+    const sigSave = document.getElementById('sigSave');
+    const sigCancel = document.getElementById('sigCancel');
+    const previewContainer = document.getElementById('signaturePreviewContainer');
+    const previewImg = document.getElementById('signaturePreviewImg');
+    const successOverlay = document.getElementById('successOverlay');
+    const viewSigPopup = document.getElementById('viewSigPopup');
+    const viewSigImg = document.getElementById('viewSigImg');
+    const viewSigAgreementId = document.getElementById('viewSigAgreementId');
+    const closeViewSig = document.getElementById('closeViewSig');
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+    const viewSignatureBtn = document.getElementById('viewSignatureBtn');
+    const sendWhatsAppBtn = document.getElementById('sendWhatsAppBtn');
 
-let signaturePad, savedSigData=null, agreementId=null, agreementSigned=false, selectedDate='';
+    let signaturePad = null;
+    let storedSignature = localStorage.getItem('gmi_stored_sig_data') || null;
+    let agreementId = '';
 
-// ── BUILD DATE PICKER (today + 2 days) ──
-(function(){
-  const base = new Date('2026-06-26');
-  const opts = [
-    {date:'2026-06-26', day:'26', label:'Today, Jun 26'},
-    {date:'2026-06-27', day:'27', label:'Tomorrow, Jun 27'},
-    {date:'2026-06-28', day:'28', label:'Jun 28, 2026'}
-  ];
-  const wrap = document.getElementById('date-picker-ui');
-  opts.forEach(o=>{
-    const btn = document.createElement('button');
-    btn.className='date-opt';
-    btn.type='button';
-    btn.innerHTML=`<span class="date-day">${o.day}</span><span class="date-label">${o.label.replace(/,.*$/,'').replace(/[A-Za-z]+ /,'')}</span><span class="date-label" style="font-size:9px">${o.label.split(',')[0].includes('Today')?'Today':o.label.split(',')[0].includes('Tomorrow')?'Tomorrow':''}</span>`;
-    btn.addEventListener('click',()=>{
-      document.querySelectorAll('.date-opt').forEach(b=>b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedDate=o.date;
-      document.getElementById('agreement-date-picker').value=o.date;
-      evaluate();
+    function initSignaturePad() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = (rect.width || 600) * dpr;
+      canvas.height = (rect.height || 220) * dpr;
+      canvas.style.width = (rect.width || 600) + 'px';
+      canvas.style.height = (rect.height || 220) + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      if (signaturePad) { signaturePad.off(); signaturePad.clear(); }
+      signaturePad = new SignaturePad(canvas, { backgroundColor: 'white', penColor: '#0f172a', minWidth: 2, maxWidth: 4, velocityFilterWeight: 0.7 });
+      if (storedSignature) {
+        try { signaturePad.fromDataURL(storedSignature); previewContainer.classList.remove('hidden'); previewImg.src = storedSignature; } catch(e) {}
+      }
+    }
+
+    openSigModal.addEventListener('click', () => { sigModal.classList.remove('hidden'); requestAnimationFrame(() => { initSignaturePad(); }); });
+    sigCancel.addEventListener('click', () => { sigModal.classList.add('hidden'); if (signaturePad) signaturePad.off(); });
+    sigClear.addEventListener('click', () => { if (signaturePad) { signaturePad.clear(); storedSignature = null; localStorage.removeItem('gmi_stored_sig_data'); previewContainer.classList.add('hidden'); evaluateUnlock(); } });
+    sigSave.addEventListener('click', () => {
+      if (signaturePad && !signaturePad.isEmpty()) {
+        const data = signaturePad.toDataURL('image/png');
+        storedSignature = data; localStorage.setItem('gmi_stored_sig_data', data);
+        previewContainer.classList.remove('hidden'); previewImg.src = data;
+        sigModal.classList.add('hidden');
+        evaluateUnlock();
+      } else alert('Please draw your signature first.');
     });
-    wrap.appendChild(btn);
-  });
-  // Rebuild with cleaner labels
-  wrap.innerHTML='';
-  opts.forEach(o=>{
-    const btn=document.createElement('button');
-    btn.className='date-opt';
-    btn.type='button';
-    btn.innerHTML=`<span class="date-day">${o.day}</span><span class="date-label">${o.label.includes('Today')?'Today':o.label.includes('Tomorrow')?'Tomorrow':'Day After'}</span><span class="date-label" style="font-size:10px;opacity:0.7">Jun ${o.day}</span>`;
-    btn.addEventListener('click',()=>{
-      document.querySelectorAll('.date-opt').forEach(b=>b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedDate=o.date;
-      document.getElementById('agreement-date-picker').value=o.date;
-      evaluate();
+
+    function evaluateUnlock() {
+      const name = nameInput.value.trim().length > 0;
+      const sig = localStorage.getItem('gmi_stored_sig_data') !== null;
+      const date = datePicker.value !== '';
+      const check = declCheck.checked;
+      const ok = name && sig && date && check;
+      agreeBtn.disabled = !ok;
+      if (ok) agreeBtn.classList.remove('opacity-50'); else agreeBtn.classList.add('opacity-50');
+    }
+    nameInput.addEventListener('input', evaluateUnlock);
+    datePicker.addEventListener('change', evaluateUnlock);
+    declCheck.addEventListener('change', evaluateUnlock);
+    datePicker.min = '2026-06-26'; datePicker.max = '2026-06-28'; datePicker.value = '2026-06-26';
+    setTimeout(evaluateUnlock, 200);
+
+    agreeBtn.addEventListener('click', function() {
+      if (this.disabled) return;
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let id = 'GMI-';
+      for (let i = 0; i < 8; i++) id += chars.charAt(Math.floor(Math.random() * chars.length));
+      agreementId = id;
+      const record = { clientName: nameInput.value, signature: storedSignature, date: datePicker.value, agreementId: agreementId, timestamp: new Date().toISOString() };
+      localStorage.setItem('gmi_agreement_record', JSON.stringify(record));
+      successOverlay.classList.remove('hidden');
     });
-    wrap.appendChild(btn);
-  });
-})();
 
-// ── SIGNATURE PAD ──
-function initPad(){
-  const canvas=document.getElementById('signature-canvas');
-  const rect=canvas.parentElement.getBoundingClientRect();
-  canvas.width=rect.width*window.devicePixelRatio;
-  canvas.height=200*window.devicePixelRatio;
-  canvas.style.width=rect.width+'px';
-  canvas.style.height='200px';
-  const ctx=canvas.getContext('2d');
-  ctx.scale(window.devicePixelRatio,window.devicePixelRatio);
-  if(signaturePad) signaturePad.off();
-  signaturePad=new SignaturePad(canvas,{minWidth:1.5,maxWidth:3.5,penColor:'#1a3a5c'});
-}
+    function getRecord() { try { return JSON.parse(localStorage.getItem('gmi_agreement_record')); } catch(e) { return null; } }
 
-function openSigModal(){
-  document.getElementById('sig-overlay').classList.add('show');
-  setTimeout(initPad,120);
-}
-document.getElementById('open-sig-modal').addEventListener('click',openSigModal);
-document.getElementById('close-sig-modal').addEventListener('click',closeSigModal);
-document.getElementById('cancel-sig').addEventListener('click',closeSigModal);
-function closeSigModal(){document.getElementById('sig-overlay').classList.remove('show')}
-document.getElementById('clear-sig').addEventListener('click',()=>{if(signaturePad)signaturePad.clear()});
-document.getElementById('save-sig').addEventListener('click',()=>{
-  if(!signaturePad||signaturePad.isEmpty()){alert('Please draw your signature first.');return}
-  savedSigData=signaturePad.toDataURL('image/png');
-  localStorage.setItem('gmi_stored_sig_data',savedSigData);
-  const area=document.getElementById('sign-btn-area');
-  area.innerHTML=`<div class="sign-preview-wrap"><img src="${savedSigData}" alt="Signature"/><div class="sign-success-label">✓ Signed Successfully</div><button class="resign-btn" id="resign-btn">Re-sign</button></div>`;
-  document.getElementById('resign-btn').addEventListener('click',resignStart);
-  closeSigModal();
-  evaluate();
-});
+    // ===== DOWNLOAD PDF - FIXED HEADER/FOOTER ALIGNMENT =====
+    downloadPdfBtn.addEventListener('click', function() {
+      const record = getRecord();
+      if (!record) return alert('No agreement record found.');
+      
+      const clauses = [
+        { num: '1', title: 'Project Scope', text: 'GMI Tech shall develop the software according to the mutually approved project requirements and feature list. Any major feature, workflow, module, automation, or functionality requested after approval of the project scope shall be treated as an additional requirement and will be charged separately.' },
+        { num: '2', title: 'Project Cost', text: 'The total development cost of the project is Rs. 45,000 (Rupees Forty-Five Thousand Only). The quotation includes: One Year Domain Registration, One Year Hosting, SSL Certificate, required API integrations included in the approved project scope, deployment and configuration, initial project setup, and all security measures. Any additional third-party services requested in the future that are outside the approved scope shall be chargeable separately.' },
+        { num: '3', title: 'Payment Terms', text: 'The payment schedule shall be as follows: 50% advance before project commencement, 30% after the first functional demo, and 20% after successful project deployment. The complete source code, administrative credentials, and ownership shall be transferred only after receiving full payment.' },
+        { num: '4', title: 'Project Timeline', text: 'The estimated development period is 51 working days from the date of approval of this Service Agreement and receipt of the initial advance payment. Any delay caused due to pending approvals, requirement changes, delayed content submission, or incomplete information from the Client shall automatically extend the delivery timeline.' },
+        { num: '5', title: 'Requirement Freeze', text: 'The project requirements are finalized and approved by the Client and shall be treated as the final scope of work. Any new feature, redesign, additional automation, workflow modification, report, integration, or functionality requested after approval shall be considered additional work and quoted separately.' },
+        { num: '6', title: 'Client Responsibilities', text: 'The Client agrees to provide all required information, company details, employee information, branding materials, logos, documents, policies, and any other necessary project data within the agreed timeline. Delays in providing required information may result in project delivery delays.' },
+        { num: '7', title: 'Testing and Acceptance', text: 'Before final deployment, GMI Tech shall provide the completed software for testing. The Client shall verify all modules and report any issues during the testing period. Once approved, the project shall be considered successfully delivered.' },
+        { num: '8', title: 'Training', text: 'One complete administrator training session shall be provided after successful deployment, covering system usage, employee management, attendance, leave management, payroll operations, recruitment management, examination module, reports, and daily administrative operations. Any additional training sessions requested after completion shall be chargeable.' },
+        { num: '9', title: 'Support and Maintenance', text: 'After successful delivery, the Client shall be responsible for day-to-day operation and maintenance of the software. Any future major enhancements, additional features, workflow changes, module upgrades, redesigns, integrations, or custom development requested by the Client shall be charged separately based on the scope of work.' },
+        { num: '10', title: 'Backup Responsibility', text: 'GMI Tech shall configure and provide backup functionality during deployment. After deployment, scheduled backups shall be maintained and monitored by GMI Tech as per the agreed hosting environment.' },
+        { num: '11', title: 'Software Security', text: 'GMI Tech shall implement industry-standard security practices including secure authentication, password encryption, role-based access control, SQL injection prevention, input validation, secure session management, and secure coding standards. While every reasonable effort shall be made to secure the software, GMI Tech shall not be held responsible for security breaches resulting from unauthorized third-party attacks, malware, compromised hosting servers, weak passwords, credential sharing, misuse of administrator privileges, or actions performed by the Client\'s employees or any unauthorized person.' },
+        { num: '12', title: 'Intellectual Property', text: 'Ownership of the software, source code, and project deliverables shall be transferred to the Client only after the complete payment has been received. Until then, all project assets remain the intellectual property of GMI Tech.' },
+        { num: '13', title: 'Confidentiality', text: 'Both GMI Tech and the Client agree to maintain complete confidentiality regarding business information, employee data, passwords, project documentation, databases, source code, and all confidential information exchanged during the project. Neither party shall disclose such information without prior written consent.' },
+        { num: '14', title: 'Cancellation Policy', text: 'If the Client decides to discontinue the project after development has commenced, all payments already made shall be considered non-refundable. Any completed work shall remain the property of GMI Tech until full payment has been received.' },
+        { num: '15', title: 'Warranty', text: 'GMI Tech warrants that the delivered software will function according to the mutually approved project requirements at the time of delivery. This warranty does not cover issues arising from third-party modifications, unauthorized code changes, hosting-related failures, operating system changes, server misconfigurations, or misuse of the software.' },
+        { num: '16', title: 'Communication', text: 'All approvals, requirement confirmations, change requests, and project-related decisions shall preferably be communicated through written communication such as Email or WhatsApp to maintain proper documentation.' }
+      ];
 
-function resignStart(){
-  savedSigData=null;
-  localStorage.removeItem('gmi_stored_sig_data');
-  document.getElementById('sign-btn-area').innerHTML='<button class="sign-btn" id="open-sig-modal">✍️ &nbsp;Sign Here</button>';
-  document.getElementById('open-sig-modal').addEventListener('click',openSigModal);
-  evaluate();
-}
+      const pdfContent = document.createElement('div');
+      pdfContent.className = 'pdf-body';
+      pdfContent.innerHTML = `
+        <!-- HEADER - FIXED -->
+        <div class="pdf-header">
+          <h1>SOFTWARE SERVICE AGREEMENT</h1>
+          <div class="sub">GMI Tech · Confidential</div>
+        </div>
+        
+        <!-- META GRID -->
+        <div class="pdf-meta-grid">
+          <div class="item"><strong>Client:</strong> ${record.clientName}</div>
+          <div class="item"><strong>Agreement ID:</strong> ${record.agreementId}</div>
+          <div class="item"><strong>Date:</strong> ${record.date}</div>
+          <div class="item"><strong>Project:</strong> Attendance, Leave, Payroll, Recruitment, Examination</div>
+          <div class="item"><strong>Financial Scope:</strong> ₹45,000 INR</div>
+          <div class="item"><strong>Timeline:</strong> 51 Working Days</div>
+        </div>
+        
+        <!-- CLAUSES -->
+        <div class="pdf-clauses">
+          ${clauses.map(c => `<div class="pdf-clause"><strong>${c.num}. ${c.title}</strong><br>${c.text}</div>`).join('')}
+        </div>
+        
+        <!-- SIGNATURES - FIXED ALIGNMENT -->
+        <div class="pdf-signatures">
+          <div class="sig-block">
+            <h3>For GMI Tech</h3>
+            <div class="sig-name">Authorized Signatory: S MOHAMMED RUHAN</div>
+            <div class="sig-image"><img src="https://kommodo.ai/i/VbiRx1jdZowRRKrDWS3N" alt="dev signature"></div>
+            <div class="sig-date">Date: 26/06/2026</div>
+          </div>
+          <div class="sig-block">
+            <h3>For Client</h3>
+            <div class="sig-name">${record.clientName}</div>
+            <div class="sig-image"><img src="${record.signature}" alt="client signature"></div>
+            <div class="sig-date">Date: ${record.date}</div>
+          </div>
+        </div>
+        
+        <!-- FOOTER - FIXED -->
+        <div class="pdf-footer">Generated by GMI Tech · Confidential</div>
+      `;
+      
+      const opt = { 
+        margin: 0.5, 
+        filename: `Agreement_${record.agreementId}.pdf`, 
+        image: { type: 'jpeg', quality: 0.98 }, 
+        html2canvas: { scale: 2, letterRendering: true, useCORS: true }, 
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } 
+      };
+      html2pdf().set(opt).from(pdfContent).save();
+    });
 
-// ── VALIDATION ──
-function evaluate(){
-  const name=document.getElementById('client-fullname-input').value.trim().length>0;
-  const sig=savedSigData!==null;
-  const date=document.getElementById('agreement-date-picker').value!=='';
-  const chk=document.getElementById('declaration-checkbox').checked;
-  const btn=document.getElementById('btn-agree');
-  (name&&sig&&date&&chk)?btn.classList.add('active'):btn.classList.remove('active');
-}
-['client-fullname-input','declaration-checkbox'].forEach(id=>{
-  document.getElementById(id).addEventListener('input',evaluate);
-  document.getElementById(id).addEventListener('change',evaluate);
-});
+    viewSignatureBtn.addEventListener('click', function() {
+      const record = getRecord();
+      if (!record) return alert('No signature found.');
+      viewSigImg.src = record.signature;
+      viewSigAgreementId.textContent = record.agreementId || 'GMI-XXXX';
+      viewSigPopup.classList.remove('hidden');
+    });
+    closeViewSig.addEventListener('click', () => viewSigPopup.classList.add('hidden'));
 
-// ── AGREE ──
-document.getElementById('btn-agree').addEventListener('click',()=>{
-  if(!document.getElementById('btn-agree').classList.contains('active')) return;
-  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  agreementId='GMI-'+Array.from({length:8},()=>chars[Math.floor(Math.random()*chars.length)]).join('');
-  const data={
-    id:agreementId,
-    clientName:document.getElementById('client-fullname-input').value.trim(),
-    signature:savedSigData,
-    date:document.getElementById('agreement-date-picker').value,
-    timestamp:new Date().toISOString()
-  };
-  localStorage.setItem('gmi_agreement_data',JSON.stringify(data));
-  agreementSigned=true;
-  document.getElementById('success-agreement-id').textContent=agreementId;
-  document.getElementById('success-screen').classList.add('show');
-});
+    sendWhatsAppBtn.addEventListener('click', function() {
+      const record = getRecord();
+      if (!record) return alert('No agreement record.');
+      const msg = `Hello GMI Tech,%0AI have successfully reviewed and agreed to the Software Service Agreement.%0A%0AClient Name: ${record.clientName}%0AAgreement ID: ${record.agreementId}%0ADate: ${record.date}%0A%0AI Agree to the Service Agreement.%0APlease find my signed agreement attached for your records.%0AThank you.`;
+      window.open(`https://wa.me/919036717885?text=${msg}`, '_blank');
+      alert('Please attach the downloaded PDF agreement when the WhatsApp window opens.');
+    });
 
-// ── PDF ──
-document.getElementById('btn-download-pdf').addEventListener('click',()=>{
-  const stored=JSON.parse(localStorage.getItem('gmi_agreement_data')||'{}');
-  document.getElementById('pdf-agreement-id').textContent=stored.id||agreementId;
-  document.getElementById('pdf-client-name').textContent=stored.clientName||'';
-  const sigImg=document.getElementById('pdf-sig-img');
-  sigImg.src=stored.signature||savedSigData||'';
-  document.getElementById('pdf-date').textContent='Date: '+(stored.date||'');
-  document.getElementById('pdf-ts').textContent=new Date().toLocaleDateString('en-IN',{year:'numeric',month:'long',day:'numeric'});
-  const clauseTitles=['Project Scope','Project Cost','Payment Terms','Project Timeline','Requirement Freeze','Client Responsibilities','Testing and Acceptance','Training','Support and Maintenance','Backup Responsibility','Software Security','Intellectual Property','Confidentiality','Cancellation Policy','Warranty','Communication'];
-  const clauseTexts=['GMI Tech shall develop the software according to the mutually approved project requirements and feature list. Any major feature, workflow, module, automation, or functionality requested after approval shall be treated as an additional requirement and will be charged separately.','The total development cost is Rs. 45,000 (Rupees Forty-Five Thousand Only), including domain registration, hosting, SSL certificate, required API integrations, deployment, configuration, and all security measures.','50% advance before commencement, 30% after the first functional demo, and 20% after successful deployment. Source code and ownership transfer only after full payment is received.','Estimated development period is 51 working days from approval date and receipt of advance payment. Delays caused by the Client automatically extend the timeline.','Project requirements are finalized and treated as the final scope. Any new feature, redesign, or integration requested after approval shall be considered additional work and quoted separately.','The Client agrees to provide all required information, branding materials, documents, and policies within the agreed timeline. Delays in providing required information may result in project delivery delays.','Before final deployment, GMI Tech shall provide the completed software for testing. The Client shall verify all modules and report any issues. Once approved, the project shall be considered delivered.','One complete administrator training session shall be provided after deployment. Additional training sessions shall be chargeable.','After delivery, the Client shall be responsible for day-to-day operations. Any future enhancements or custom development shall be charged separately.','GMI Tech shall configure backup functionality during deployment. Scheduled backups shall be maintained per the agreed hosting environment.','GMI Tech shall implement industry-standard security practices. GMI Tech shall not be held responsible for breaches from unauthorized attacks, malware, compromised servers, weak passwords, or misuse of administrator privileges.','Ownership of source code and deliverables shall transfer to the Client only after complete payment is received. Until then, all assets remain the intellectual property of GMI Tech.','Both parties agree to maintain complete confidentiality regarding all business information exchanged during the project. Neither party shall disclose such information without prior written consent.','If the Client discontinues the project after development has commenced, all payments made shall be non-refundable. Completed work remains the property of GMI Tech until full payment is received.','GMI Tech warrants the software will function per mutually approved requirements at time of delivery. This warranty does not cover third-party modifications, unauthorized code changes, or server misconfigurations.','All approvals, requirement confirmations, and project decisions shall preferably be communicated through written channels such as Email or WhatsApp for proper documentation.'];
-  let html='';
-  clauseTitles.forEach((t,i)=>{html+=`<div style="margin-bottom:16px"><div style="font-size:11px;font-weight:800;color:#2d6a4f;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:5px">${i+1}. ${t}</div><p style="font-size:12.5px;color:#334155;line-height:1.75">${clauseTexts[i]}</p></div>`;});
-  document.getElementById('pdf-clauses').innerHTML=html;
-  const el=document.getElementById('pdf-content');
-  el.style.display='block';
-  html2pdf().set({margin:[10,10],filename:`GMI-Agreement-${stored.id||agreementId}.pdf`,image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true,logging:false},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:'avoid-all'}}).from(el).save().then(()=>{el.style.display='none'});
-});
-
-// ── VIEW SIG ──
-document.getElementById('btn-view-sig').addEventListener('click',()=>{
-  const stored=JSON.parse(localStorage.getItem('gmi_agreement_data')||'{}');
-  document.getElementById('sig-view-img').src=stored.signature||savedSigData||'';
-  document.getElementById('sig-view-id').textContent=stored.id||agreementId;
-  document.getElementById('sig-view-date').textContent=stored.date||'';
-  document.getElementById('sig-view-overlay').classList.add('show');
-});
-document.getElementById('close-sig-view').addEventListener('click',()=>{document.getElementById('sig-view-overlay').classList.remove('show')});
-
-// ── WHATSAPP ──
-document.getElementById('btn-send-wa').addEventListener('click',()=>{
-  const stored=JSON.parse(localStorage.getItem('gmi_agreement_data')||'{}');
-  const msg=`Hello GMI Tech,\nI have successfully reviewed and agreed to the Software Service Agreement.\n\nClient Name: ${stored.clientName||''}\nAgreement ID: ${stored.id||agreementId}\nDate: ${stored.date||''}\n\nI Agree to the Service Agreement.\nPlease find my signed agreement attached for your records.\nThank you.`;
-  alert('Tip: Download the PDF first, then attach it in the WhatsApp chat that opens.');
-  window.open(`https://wa.me/919036717885?text=${encodeURIComponent(msg)}`,'_blank');
-});
+    window.addEventListener('contextmenu', e => e.preventDefault());
+    if (localStorage.getItem('gmi_stored_sig_data')) {
+      storedSignature = localStorage.getItem('gmi_stored_sig_data');
+      previewContainer.classList.remove('hidden');
+      previewImg.src = storedSignature;
+      evaluateUnlock();
+    }
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { if (!sigModal.classList.contains('hidden') && signaturePad) initSignaturePad(); }, 200);
+    });
+  })();
 </script>
 </body>
 </html>
